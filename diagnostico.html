@@ -879,7 +879,7 @@
       }
 
       try {
-        await fetch('api/salir', {
+        await fetch('/api/salir', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' }
         });
@@ -913,7 +913,7 @@
       document.getElementById('loader').style.display = 'block';
 
       try {
-        const response = await fetch('http://127.0.0.1:5000/api/diagnostico', {
+        const response = await fetch('/api/diagnostico', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json; charset=UTF-8' },
           body: JSON.stringify({ dominio: dominioLimpio })
@@ -944,7 +944,7 @@
       btnWord.textContent = 'Generando Word...';
 
       try {
-        const response = await fetch('http://127.0.0.1:5000/api/exportar-word', {
+        const response = await fetch('/api/exportar-word', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json; charset=UTF-8' },
           body: JSON.stringify({
@@ -1160,7 +1160,7 @@
       const d = diagnosticoActual;
       const correoValor = document.getElementById('emailDestino').value.trim();
 
-      const resp = await fetch('http://127.0.0.1:5000/api/registrar-correo-excel', {
+      const resp = await fetch('/api/registrar-correo-excel', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json; charset=UTF-8' },
         body: JSON.stringify({
@@ -1214,7 +1214,7 @@
       btn.textContent = 'Abriendo Excel...';
 
       try {
-        const resp = await fetch('http://127.0.0.1:5000/api/abrir-excel', {
+        const resp = await fetch('/api/abrir-excel', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json; charset=UTF-8' }
         });
@@ -1242,7 +1242,7 @@
       let cuerpo = '';
 
       try {
-        const resp = await fetch('http://127.0.0.1:5000/api/correo', {
+        const resp = await fetch('/api/correo', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json; charset=UTF-8' },
           body: JSON.stringify({
