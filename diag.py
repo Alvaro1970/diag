@@ -1359,7 +1359,7 @@ def api_exportar_word():
     generar_docx_informe(resultado, institucion=institucion, ruta_guardado=ruta_informe)
     threading.Thread(target=abrir_archivo_local, args=(ruta_informe,), daemon=True).start()
 
-    return send_file(buffer_docx, mimetype='application/vnd.openxmlformats-officedocument.wordprocessingml.document', as_attachment=True, download_name='informe.docx')
+    return send_file(ruta_informe, mimetype='application/vnd.openxmlformats-officedocument.wordprocessingml.document', as_attachment=True, download_name='informe.docx')
 
 
 @app.route("/api/correo", methods=["POST"])
