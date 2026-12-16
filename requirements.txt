@@ -1,2 +1,7 @@
 flask
+flask-cors
 dnspython
+openpyxl
+requests
+beautifulsoup4
+python-docx
