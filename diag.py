@@ -34,6 +34,7 @@ def obtener_carpeta_base() -> str:
 
 CARPETA_BASE = obtener_carpeta_base()
 CARPETA_INFORMES = os.path.join(CARPETA_BASE, "informes")
+os.makedirs(CARPETA_INFORMES, exist_ok=True)
 ARCHIVO_CORREOS_EXCEL = os.path.join(CARPETA_INFORMES, "correos.xlsx")
 URL_LOCAL = "http://127.0.0.1:5000"
 
@@ -1447,7 +1448,6 @@ def abrir_navegador():
 
 
 if __name__ == "__main__":
-    os.makedirs(CARPETA_INFORMES, exist_ok=True)
     print(f"Servidor local Sistema Diagnóstico Ley 21.719 iniciado en {URL_LOCAL}")
     print(f"Carpeta de informes configurada en: {CARPETA_INFORMES}")
     print(f"Archivo Excel de correos configurado en: {ARCHIVO_CORREOS_EXCEL}")
