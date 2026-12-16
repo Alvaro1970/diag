@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema Diagnóstico Ley 21.719 - Adares Consultores</title>
+  <style>
+    :root {
+      --primary: #0f3d5e;
+      --secondary: #2c3e50;
+      --accent: #2980b9;
+      --bg: #f4f7f9;
+      --card-bg: #ffffff;
+      --text: #2c3e50;
+      --muted: #6c7a89;
+      --cumple: #27ae60;
+      --cumple-bg: #eafaf1;
+      --mejorar: #f39c12;
+      --mejorar-bg: #fef9e7;
+      --falta: #c0392b;
+      --falta-bg: #fdedec;
+      --border: #dce4ec;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 50px;
+    }
+
+    header {
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 20px 30px 24px;
+      border-bottom: 4px solid var(--accent);
+      position: relative;
+    }
+
+    .btn-salir {
+      background-color: rgba(192, 57, 43, 0.9);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .btn-salir:hover {
+      background-color: #a93226;
+    }
+
+    .btn-salir:active {
+      transform: scale(0.98);
+    }
+
+    .header-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+    }
+
+    header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    header p {
+      font-size: 13px;
+      color: #d9e8f5;
+    }
+
+    .marca-destacada {
+      margin-top: 6px;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 25px auto;
+      padding: 0 20px;
+    }
+
+    .search-card {
+      background: var(--card-bg);
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      border: 1px solid var(--border);
+      margin-bottom: 25px;
+    }
+
+    .search-card h2 {
+      font-size: 17px;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .form-row input[type="text"] {
+      flex: 1;
+      min-width: 260px;
+      padding: 12px 15px;
+      font-size: 15px;
+      border: 1px solid #bdc3c7;
+      border-radius: 6px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-row input[type="text"]:focus {
+      border-color: var(--accent);
+    }
+
+    .btn {
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-word {
+      background-color: #1b5e91;
+      color: #ffffff;
+    }
+
+    .btn-email {
+      background-color: #2980b9;
+      color: #ffffff;
+    }
+
+    .btn-copy {
+      background-color: #27ae60;
+      color: #ffffff;
+      padding: 8px 14px;
+      font-size: 13px;
+    }
+
+    #loader {
+      display: none;
+      text-align: center;
+      padding: 35px;
+      background: var(--card-bg);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-bottom: 25px;
+    }
+
+    .spinner {
+      width: 38px;
+      height: 38px;
+      border: 4px solid #d9e8f5;
+      border-top: 4px solid var(--primary);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+      margin: 0 auto 12px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    #resultados {
+      display: none;
+    }
+
+    .summary-card {
+      background: var(--card-bg);
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .score-box {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .score-circle {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 6px solid var(--cumple);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    .score-circle span.num {
+      font-size: 28px;
+      line-height: 1;
+      color: var(--primary);
+    }
+
+    .score-circle span.den {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .site-meta h3 {
+      font-size: 20px;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .site-meta p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .legal-alert-box {
+      background-color: #fdedec;
+      border: 1px solid #f5b7b1;
+      border-left: 5px solid var(--falta);
+      border-radius: 6px;
+      padding: 15px 18px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: #5b2c27;
+    }
+
+    .legal-alert-box strong {
+      display: block;
+      color: var(--falta);
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .congrats-box {
+      background-color: var(--cumple-bg);
+      border: 1px solid #a9dfbf;
+      border-left: 5px solid var(--cumple);
+      border-radius: 6px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      color: #1e5631;
+    }
+
+    .congrats-box strong {
+      display: block;
+      color: var(--cumple);
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .matrix-card {
+      background: var(--card-bg);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .matrix-header {
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .matrix-table th,
+    .matrix-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid #eef2f6;
+      vertical-align: middle;
+    }
+
+    .matrix-table th {
+      background-color: #d9e8f5;
+      color: var(--primary);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .matrix-table th:first-child,
+    .matrix-table td:first-child {
+      text-align: left;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .matrix-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .col-num {
+      text-align: center;
+      font-weight: 700;
+      width: 95px;
+    }
+
+    .num-cumple { color: var(--cumple); }
+    .num-mejorar { color: var(--mejorar); }
+    .num-falta { color: var(--falta); }
+
+    .avance-cell {
+      text-align: center;
+      font-weight: 700;
+      color: var(--primary);
+      width: 120px;
+    }
+
+    .exec-section {
+      background: var(--card-bg);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      padding: 20px 22px;
+      margin-bottom: 20px;
+    }
+
+    .exec-section h3 {
+      color: var(--primary);
+      font-size: 16px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    .exec-section p {
+      font-size: 13.5px;
+      color: #34495e;
+      margin-bottom: 10px;
+    }
+
+    .roadmap-item {
+      margin-bottom: 12px;
+      padding-left: 12px;
+      border-left: 3px solid var(--accent);
+    }
+
+    .roadmap-item h4 {
+      font-size: 14px;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+
+    .glossary-list dt {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+
+    .glossary-list dd {
+      font-size: 13px;
+      color: #4a5568;
+      margin-left: 0;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .category-block {
+      background: var(--card-bg);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .category-header {
+      background-color: #d9e8f5;
+      color: var(--primary);
+      padding: 12px 18px;
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .check-item {
+      padding: 15px 18px;
+      border-bottom: 1px solid #eef2f6;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 15px;
+    }
+
+    .check-item:last-child {
+      border-bottom: none;
+    }
+
+    .check-info h4 {
+      font-size: 15px;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .check-info p {
+      font-size: 13px;
+      color: #555;
+      margin-bottom: 4px;
+    }
+
+    .check-info .impact-txt {
+      font-size: 12.5px;
+      color: #2c3e50;
+      margin-bottom: 4px;
+    }
+
+    .check-info .legal-ref {
+      font-size: 12px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .status-badge {
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+
+    .status-cumple {
+      background: var(--cumple-bg);
+      color: var(--cumple);
+      border: 1px solid var(--cumple);
+    }
+
+    .status-mejorar {
+      background: var(--mejorar-bg);
+      color: var(--mejorar);
+      border: 1px solid var(--mejorar);
+    }
+
+    .status-falta {
+      background: var(--falta-bg);
+      color: var(--falta);
+      border: 1px solid var(--falta);
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      max-width: 720px;
+      width: 100%;
+      border-radius: 8px;
+      padding: 25px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 15px;
+    }
+
+    .modal-header h3 {
+      color: var(--primary);
+      font-size: 18px;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .email-field {
+      margin-bottom: 14px;
+    }
+
+    .email-field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--secondary);
+    }
+
+    .email-field input,
+    .email-field textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #bdc3c7;
+      border-radius: 5px;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      background: #f9fbfc;
+    }
+
+    .email-field textarea {
+      height: 220px;
+      resize: vertical;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .search-card, .action-buttons, .filter-tabs, .modal-overlay {
+        display: none !important;
+      }
+      .summary-card, .matrix-card, .category-block, .exec-section, .legal-alert-box, .congrats-box {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        break-inside: avoid;
+      }
+      .matrix-header {
+        background-color: #0f3d5e !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .matrix-table th, .category-header {
+        background-color: #d9e8f5 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-container">
+      <h1>Sistema Diagnóstico Ley 21.719</h1>
+      <p>Auditoría Técnica Web, Seguridad de Correo y Privacidad</p>
+      <div class="marca-destacada">Adares Consultores</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="search-card">
+      <h2>Analizar Dominio o Sitio Web</h2>
+      <div class="form-row">
+        <input type="text" id="inputDominio" placeholder="Ej: empresa.cl o https://www.empresa.cl" value="" autofocus onfocus="this.select()">
+        <button class="btn btn-primary" id="btnAnalizar" onclick="ejecutarAnalisis()">
+          Analizar Sitio
+        </button>
+      </div>
+    </section>
+
+    <div id="loader">
+      <div class="spinner"></div>
+      <p id="loaderTexto">Ejecutando verificaciones técnicas y legales (Ley N° 21.719)...</p>
+    </div>
+
+    <section id="resultados">
+      <div class="summary-card">
+        <div class="score-box">
+          <div class="score-circle" id="scoreCircle">
+            <span class="num" id="scoreNum">0</span>
+            <span class="den">de 100</span>
+          </div>
+          <div class="site-meta">
+            <h3 id="resDominio">—</h3>
+            <p id="resSubtitulo">Diagnóstico de cumplimiento Ley N° 21.719</p>
+            <p id="resFecha"></p>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button class="btn btn-word" id="btnWord" onclick="descargarWord()">
+            Descargar Informe Word (.docx)
+          </button>
+          <button class="btn btn-email" id="btnGenerarCorreo" onclick="abrirModalCorreo()">
+            Generar Correo
+          </button>
+          <button type="button" class="btn-salir" id="btnSalir" onclick="salirSistema()">
+            Salir
+          </button>
+        </div>
+      </div>
+
+      <div class="legal-alert-box">
+        <strong>ADVERTENCIA NORMATIVA — RÉGIMEN SANCIONATORIO LEY N° 21.719</strong>
+        El incumplimiento o falta de adecuación del sitio web a la Ley N° 21.719 sobre Protección de Datos Personales expone a la empresa a sanciones administrativas por parte de la autoridad competente, catalogadas como infracciones leves (multas de hasta 5.000 UTM) e infracciones graves (multas de hasta 10.000 UTM), además de sanciones accesorias por reincidencia.
+      </div>
+
+      <div class="matrix-card" id="grillaResumenInforme">
+        <div class="matrix-header">Desglose por Áreas Evaluadas</div>
+        <div style="overflow-x: auto;">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>Área / Etapa</th>
+                <th>Cumple</th>
+                <th>Por mejorar</th>
+                <th>Falta</th>
+                <th>Avance</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpoGrillaResumen"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="exec-section">
+        <h3>Síntesis Ejecutiva para la Gerencia</h3>
+        <p id="textoSintesisEjecutiva"></p>
+      </div>
+
+      <div class="filter-tabs">
+        <button class="tab-btn active" onclick="filtrarResultados('TODOS', this)" id="tabTodos">Todos (0)</button>
+        <button class="tab-btn" onclick="filtrarResultados('FALTA', this)" id="tabFalta">Falta (0)</button>
+        <button class="tab-btn" onclick="filtrarResultados('MEJORAR', this)" id="tabMejorar">Mejorar (0)</button>
+        <button class="tab-btn" onclick="filtrarResultados('CUMPLE', this)" id="tabCumple">Cumple (0)</button>
+      </div>
+
+      <div id="contenedorCategorias"></div>
+
+      <div class="congrats-box" id="bloqueFelicitaciones" style="display: none;">
+        <strong>¡Felicitaciones!</strong>
+        <p id="textoFelicitaciones"></p>
+      </div>
+
+      <div id="bloqueNoCumplimiento">
+        <div class="exec-section">
+          <h3>Hoja de Ruta Priorizada (Plan de Trabajo)</h3>
+          <div class="roadmap-item">
+            <h4>Fase 1 — Protección del Sitio y Correo Corporativo (Prioridad Alta)</h4>
+            <p>Blindaje preventivo de la plataforma web (HTTPS, HSTS y cabeceras de seguridad) y evolución de la política de correo corporativo (SPF y DMARC) hacia bloqueo activo frente a intentos de suplantación o fraude.</p>
+          </div>
+          <div class="roadmap-item">
+            <h4>Fase 2 — Transparencia Legal y Documental (Prioridad Normativa)</h4>
+            <p>Redacción, validación e incorporación visible y permanente en el sitio web de la Política de Privacidad integral conforme a los literales a) al l) del Artículo 14 ter de la Ley N° 21.719.</p>
+          </div>
+          <div class="roadmap-item">
+            <h4>Fase 3 — Gestión de Consentimiento y Terceros (Prioridad de Rastreo)</h4>
+            <p>Consolidación de protocolos de control documental, casillas explícitas en formularios web y bloqueo previo de cookies o herramientas de analítica para acreditar el consentimiento exigido por el Artículo 12.</p>
+          </div>
+        </div>
+
+        <div class="exec-section">
+          <h3>Glosario Ejecutivo y Definiciones Normativas</h3>
+          <dl class="glossary-list">
+            <dt>Certificado SSL / HTTPS</dt>
+            <dd>Sello digital que cifra la comunicación entre el navegador del visitante y el sitio web, evitando que terceros intercepten datos ingresados por los clientes.</dd>
+            <dt>Cabeceras de seguridad web</dt>
+            <dd>Reglas de protección que el sitio entrega al navegador del usuario para restringir acciones no autorizadas, clonación visual o robo de sesión.</dd>
+            <dt>SPF y DMARC</dt>
+            <dd>Mecanismos de autenticación que certifican qué servidores tienen permiso para enviar correos en nombre de la empresa y ordenan bloquear los correos falsos.</dd>
+            <dt>Cookies y rastreadores</dt>
+            <dd>Pequeños archivos o etiquetas que el sitio instala en el dispositivo del visitante para medir visitas o mostrar publicidad, sujetos a autorización previa.</dd>
+            <dt>UTM (Unidad Tributaria Mensual)</dt>
+            <dd>Unidad de cuenta reajustable utilizada en Chile para fijar el monto de multas legales y tributarias.</dd>
+            <dt>Artículo 12 (Consentimiento previo e informado)</dt>
+            <dd>Establece que toda autorización para tratar datos personales debe ser libre, informada, específica e inequívoca antes de capturar la información.</dd>
+            <dt>Artículo 14 ter, letras a) a l) (Deber de información)</dt>
+            <dd>Exige informar de manera clara y accesible quién es el responsable de los datos, para qué los utiliza, cuánto tiempo los conserva y cómo ejercer derechos.</dd>
+            <dt>Artículo 14 quinquies (Deber de seguridad)</dt>
+            <dd>Obliga a adoptar medidas técnicas y organizativas proporcionales al riesgo para evitar la pérdida, filtración o acceso no autorizado a los datos personales.</dd>
+            <dt>Derechos ARSOP</dt>
+            <dd>Facultades legales de Acceso, Rectificación, Supresión, Oposición y Portabilidad que permiten a cualquier persona controlar sus datos personales.</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-overlay" id="modalCorreo">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Borrador de Correo Ejecutivo (Ley N° 21.719)</h3>
+        <button class="close-btn" onclick="cerrarModalCorreo()">&times;</button>
+      </div>
+
+      <div class="email-field">
+        <label for="emailDestino">Correo destinatario:</label>
+        <div style="display: flex; gap: 8px;">
+          <input type="text" id="emailDestino" placeholder="">
+          <button class="btn btn-copy" onclick="copiarTexto('emailDestino', this)">Copiar</button>
+        </div>
+      </div>
+
+      <div class="email-field">
+        <label for="emailAsunto">Asunto:</label>
+        <div style="display: flex; gap: 8px;">
+          <input type="text" id="emailAsunto">
+          <button class="btn btn-copy" onclick="copiarTexto('emailAsunto', this)">Copiar</button>
+        </div>
+      </div>
+
+      <div class="email-field">
+        <label for="emailCuerpo">Cuerpo del mensaje:</label>
+        <textarea id="emailCuerpo"></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="btnCopiarCuerpo" class="btn btn-copy" onclick="copiarCuerpoYRegistrar(this)">Copiar Cuerpo</button>
+        <button type="button" id="btnAbrirExcel" class="btn btn-email" onclick="abrirExcelPlanilla()">Abrir Excel</button>
+        <button type="button" class="btn" style="background:#ecf0f1; color:#2c3e50;" onclick="cerrarModalCorreo()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let diagnosticoActual = null;
+    let filtroActivo = 'TODOS';
+
+    const AREAS_ORDEN = [
+      '1. Seguridad del Sitio Web',
+      '2. Seguridad del Correo Corporativo',
+      '3. Política de Privacidad y Deber de Información',
+      '4. Consentimiento, Cookies y Formularios'
+    ];
+
+    const inputDominioEl = document.getElementById('inputDominio');
+
+    function limpiarPantallaResultados() {
+      diagnosticoActual = null;
+      filtroActivo = 'TODOS';
+      document.getElementById('resultados').style.display = 'none';
+      document.getElementById('loader').style.display = 'none';
+      document.getElementById('scoreNum').textContent = '0';
+      document.getElementById('resDominio').textContent = '—';
+      document.getElementById('resFecha').textContent = '';
+      document.getElementById('cuerpoGrillaResumen').innerHTML = '';
+      document.getElementById('textoSintesisEjecutiva').textContent = '';
+      document.getElementById('contenedorCategorias').innerHTML = '';
+      document.getElementById('bloqueFelicitaciones').style.display = 'none';
+      document.getElementById('bloqueNoCumplimiento').style.display = 'block';
+      document.getElementById('tabTodos').textContent = 'Todos (0)';
+      document.getElementById('tabFalta').textContent = 'Falta (0)';
+      document.getElementById('tabMejorar').textContent = 'Mejorar (0)';
+      document.getElementById('tabCumple').textContent = 'Cumple (0)';
+      document.getElementById('emailDestino').value = '';
+      document.getElementById('emailAsunto').value = '';
+      document.getElementById('emailCuerpo').value = '';
+      cerrarModalCorreo();
+    }
+
+    function verificarCampoVacio() {
+      if (inputDominioEl.value.trim() === '') {
+        limpiarPantallaResultados();
+      }
+    }
+
+    inputDominioEl.addEventListener('input', verificarCampoVacio);
+    inputDominioEl.addEventListener('change', verificarCampoVacio);
+    inputDominioEl.addEventListener('keyup', verificarCampoVacio);
+    inputDominioEl.addEventListener('cut', function () {
+      setTimeout(verificarCampoVacio, 0);
+    });
+
+    inputDominioEl.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        ejecutarAnalisis();
+      }
+    });
+
+    inputDominioEl.addEventListener('mouseup', function (event) {
+      if (document.activeElement === this && this.value.length > 0) {
+        event.preventDefault();
+      }
+    });
+
+    async function salirSistema() {
+      const btnSalir = document.getElementById('btnSalir');
+      if (btnSalir) {
+        btnSalir.disabled = true;
+        btnSalir.textContent = 'Cerrando...';
+      }
+
+      try {
+        await fetch('http://127.0.0.1:5000/api/salir', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' }
+        });
+      } catch (e) {}
+
+      window.open('', '_self');
+      window.close();
+
+      setTimeout(() => {
+        document.body.innerHTML = `
+          <div style="max-width:560px;margin:80px auto;padding:30px;background:#ffffff;border:1px solid #dce4ec;border-radius:8px;text-align:center;font-family:'Segoe UI',Arial,sans-serif;">
+            <h2 style="color:#0f3d5e;margin-bottom:10px;">Sistema Diagnóstico Ley 21.719</h2>
+            <p style="color:#2c3e50;margin-bottom:8px;">El servidor local se ha detenido y la ventana de consola se está cerrando.</p>
+            <p style="color:#6c7a89;font-size:13px;">Si esta pestaña permanece abierta en el navegador, puedes cerrarla manualmente.</p>
+          </div>
+        `;
+      }, 250);
+    }
+
+    async function ejecutarAnalisis() {
+      const input = inputDominioEl.value.trim();
+      if (!input) {
+        limpiarPantallaResultados();
+        alert('Por favor, ingrese un dominio válido (ej: empresa.cl).');
+        return;
+      }
+
+      const dominioLimpio = input.replace(/^https?:\/\//i, '').replace(/\/.*$/, '').toLowerCase();
+
+      document.getElementById('resultados').style.display = 'none';
+      document.getElementById('loader').style.display = 'block';
+
+      try {
+        const response = await fetch('http://127.0.0.1:5000/api/diagnostico', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json; charset=UTF-8' },
+          body: JSON.stringify({ dominio: dominioLimpio })
+        });
+
+        if (!response.ok) {
+          throw new Error('Error en la respuesta del servidor local.');
+        }
+
+        const data = await response.json();
+        diagnosticoActual = data;
+        renderizarResultados(data);
+
+      } catch (error) {
+        console.warn('Servidor local no detectado, cargando vista previa estructural:', error);
+        diagnosticoActual = generarEstructuraBase(dominioLimpio);
+        renderizarResultados(diagnosticoActual);
+      } finally {
+        document.getElementById('loader').style.display = 'none';
+      }
+    }
+
+    async function descargarWord() {
+      if (!diagnosticoActual) return;
+      const btnWord = document.getElementById('btnWord');
+      const textoOriginal = btnWord.textContent;
+      btnWord.disabled = true;
+      btnWord.textContent = 'Generando Word...';
+
+      try {
+        const response = await fetch('http://127.0.0.1:5000/api/exportar-word', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json; charset=UTF-8' },
+          body: JSON.stringify({
+            resultado: diagnosticoActual
+          })
+        });
+
+        if (!response.ok) {
+          throw new Error('No se pudo generar el archivo Word.');
+        }
+
+        const blob = await response.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Informe_Ejecutivo_${diagnosticoActual.dominio.replace(/\./g, '_')}_Ley_21719.docx`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.URL.revokeObjectURL(url);
+      } catch (error) {
+        alert('Error al exportar Word: asegúrate de que diag.py esté corriendo con python-docx instalado.');
+      } finally {
+        btnWord.disabled = false;
+        btnWord.textContent = textoOriginal;
+      }
+    }
+
+    function generarEstructuraBase(dominio) {
+      return {
+        dominio: dominio,
+        correo_contacto: '',
+        encargado: '',
+        fecha: new Date().toLocaleString('es-CL'),
+        puntaje: 0,
+        nota_modo: 'Vista previa local (inicie diag.py para análisis en vivo)',
+        items: [
+          {
+            categoria: '1. Seguridad del Sitio Web',
+            titulo: 'Cifrado HTTPS y Certificado TLS',
+            estado: 'PENDIENTE',
+            detalle: 'Esperando conexión con diag.py para verificar certificado SSL/TLS y redirección HTTP.',
+            impacto: 'Protege la confidencialidad de los datos transmitidos por visitantes.',
+            referencia: 'Ley N° 21.719, Art. 14 quinquies (Deber de adoptar medidas de seguridad)'
+          },
+          {
+            categoria: '2. Seguridad del Correo Corporativo',
+            titulo: 'Registros DNS SPF y DMARC',
+            estado: 'PENDIENTE',
+            detalle: 'Esperando consulta DNS para validar protección contra suplantación de identidad (phishing).',
+            impacto: 'Previene fraudes por suplantación de correo corporativo.',
+            referencia: 'Ley N° 21.719, Art. 14 quinquies (Infracción grave hasta 10.000 UTM por vulneración de seguridad)'
+          },
+          {
+            categoria: '3. Política de Privacidad y Deber de Información',
+            titulo: 'Publicación de Política de Privacidad y Referencia a Ley N° 21.719',
+            estado: 'PENDIENTE',
+            detalle: 'Esperando rastreo de página de privacidad y cláusulas obligatorias.',
+            impacto: 'Cumple el deber de transparencia exigido por la autoridad de control.',
+            referencia: 'Ley N° 21.719, Art. 14 ter (Deber de información - infracción leve hasta 5.000 UTM)'
+          },
+          {
+            categoria: '4. Consentimiento, Cookies y Formularios',
+            titulo: 'Control de Cookies y Formularios Web',
+            estado: 'PENDIENTE',
+            detalle: 'Esperando inspección de scripts, cookies y formularios en la página principal.',
+            impacto: 'Acredita consentimiento previo e informado antes de recolectar datos.',
+            referencia: 'Ley N° 21.719, Art. 12 y Art. 14 ter'
+          }
+        ]
+      };
+    }
+
+    function renderizarGrillaResumen(items) {
+      const tbody = document.getElementById('cuerpoGrillaResumen');
+      tbody.innerHTML = '';
+
+      const categoriasSet = [...AREAS_ORDEN];
+      items.forEach(it => {
+        if (it.categoria && !categoriasSet.includes(it.categoria)) {
+          categoriasSet.push(it.categoria);
+        }
+      });
+
+      categoriasSet.forEach(cat => {
+        const subItems = items.filter(it => it.categoria === cat);
+        const totalCat = subItems.length;
+        const cumpleCat = subItems.filter(it => it.estado === 'CUMPLE').length;
+        const mejorarCat = subItems.filter(it => it.estado === 'MEJORAR').length;
+        const faltaCat = subItems.filter(it => it.estado === 'FALTA').length;
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${cat}</td>
+          <td class="col-num num-cumple">${cumpleCat}</td>
+          <td class="col-num num-mejorar">${mejorarCat}</td>
+          <td class="col-num num-falta">${faltaCat}</td>
+          <td class="avance-cell">${cumpleCat} de ${totalCat}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderizarResultados(data) {
+      document.getElementById('resultados').style.display = 'block';
+      document.getElementById('resDominio').textContent = data.dominio;
+      document.getElementById('resFecha').textContent = `Fecha de análisis: ${data.fecha}${data.nota_modo ? ' — ' + data.nota_modo : ''}`;
+
+      const scoreNum = document.getElementById('scoreNum');
+      const scoreCircle = document.getElementById('scoreCircle');
+      scoreNum.textContent = data.puntaje;
+
+      let nivelRiesgo = 'Riesgo Alto';
+      if (data.puntaje >= 80) {
+        scoreCircle.style.borderColor = 'var(--cumple)';
+        nivelRiesgo = 'Riesgo Bajo';
+      } else if (data.puntaje >= 50) {
+        scoreCircle.style.borderColor = 'var(--mejorar)';
+        nivelRiesgo = 'Riesgo Moderado';
+      } else {
+        scoreCircle.style.borderColor = 'var(--falta)';
+      }
+
+      const esAltoCumplimiento = data.puntaje >= 98;
+      document.getElementById('bloqueFelicitaciones').style.display = esAltoCumplimiento ? 'block' : 'none';
+      document.getElementById('bloqueNoCumplimiento').style.display = esAltoCumplimiento ? 'none' : 'block';
+      if (esAltoCumplimiento) {
+        document.getElementById('textoFelicitaciones').textContent =
+          `Has logrado un puntaje de ${data.puntaje} sobre 100 en el diagnóstico de ${data.dominio} conforme a la Ley N° 21.719, evidenciando un sólido nivel de cumplimiento técnico y de transparencia en la plataforma evaluada.`;
+      }
+
+      renderizarGrillaResumen(data.items);
+
+      const total = data.items.length;
+      const falta = data.items.filter(i => i.estado === 'FALTA').length;
+      const mejorar = data.items.filter(i => i.estado === 'MEJORAR').length;
+      const cumple = data.items.filter(i => i.estado === 'CUMPLE').length;
+
+      document.getElementById('textoSintesisEjecutiva').textContent =
+        `El puntaje general de ${data.puntaje} sobre 100 puntos ubica a ${data.dominio} en un nivel de ${nivelRiesgo} frente a las exigencias de la Ley N° 21.719 sobre Protección de Datos Personales. De un total de ${total} verificaciones realizadas, se registran ${cumple} controles en cumplimiento, ${mejorar} por mejorar y ${falta} brechas pendientes. Subsanar los hallazgos detectados permite mitigar riesgos reputacionales y evitar multas de hasta 5.000 UTM (infracciones leves) y hasta 10.000 UTM (infracciones graves).`;
+
+      document.getElementById('tabTodos').textContent = `Todos (${total})`;
+      document.getElementById('tabFalta').textContent = `Falta (${falta})`;
+      document.getElementById('tabMejorar').textContent = `Mejorar (${mejorar})`;
+      document.getElementById('tabCumple').textContent = `Cumple (${cumple})`;
+
+      filtroActivo = 'TODOS';
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tabTodos').classList.add('active');
+
+      renderizarListaItems(data.items);
+    }
+
+    function filtrarResultados(estado, btn) {
+      filtroActivo = estado;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      if (!diagnosticoActual) return;
+      const filtrados = estado === 'TODOS'
+        ? diagnosticoActual.items
+        : diagnosticoActual.items.filter(i => i.estado === estado);
+
+      renderizarListaItems(filtrados);
+    }
+
+    function renderizarListaItems(items) {
+      const contenedor = document.getElementById('contenedorCategorias');
+      contenedor.innerHTML = '';
+
+      if (items.length === 0) {
+        contenedor.innerHTML = '<div class="search-card"><p>No hay elementos registrados bajo este filtro.</p></div>';
+        return;
+      }
+
+      const grupos = {};
+      items.forEach(item => {
+        if (!grupos[item.categoria]) grupos[item.categoria] = [];
+        grupos[item.categoria].push(item);
+      });
+
+      for (const [categoria, lista] of Object.entries(grupos)) {
+        const block = document.createElement('div');
+        block.className = 'category-block';
+
+        let html = `<div class="category-header"><span>${categoria}</span><span>${lista.length} verificaciones</span></div>`;
+
+        lista.forEach(item => {
+          let badgeClass = 'status-mejorar';
+          if (item.estado === 'CUMPLE') badgeClass = 'status-cumple';
+          if (item.estado === 'FALTA') badgeClass = 'status-falta';
+
+          html += `
+            <div class="check-item">
+              <div class="check-info">
+                <h4>${item.titulo}</h4>
+                <p><strong>Hallazgo:</strong> ${item.detalle}</p>
+                ${item.impacto ? `<div class="impact-txt"><strong>Impacto comercial:</strong> ${item.impacto}</div>` : ''}
+                <div class="legal-ref">${item.referencia}</div>
+              </div>
+              <span class="status-badge ${badgeClass}">${item.estado}</span>
+            </div>
+          `;
+        });
+
+        block.innerHTML = html;
+        contenedor.appendChild(block);
+      }
+    }
+
+    async function registrarCorreoExcelSilencioso() {
+      if (!diagnosticoActual) return null;
+      const d = diagnosticoActual;
+      const correoValor = document.getElementById('emailDestino').value.trim();
+
+      const resp = await fetch('http://127.0.0.1:5000/api/registrar-correo-excel', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json; charset=UTF-8' },
+        body: JSON.stringify({
+          dominio: d.dominio,
+          empresa: d.titulo_sitio || d.dominio,
+          web: `https://${d.dominio}`,
+          encargado: d.encargado || '',
+          correo: correoValor
+        })
+      });
+
+      if (!resp.ok) {
+        throw new Error('Error al guardar en Excel.');
+      }
+      return await resp.json();
+    }
+
+    async function copiarCuerpoYRegistrar(btn) {
+      const el = document.getElementById('emailCuerpo');
+      el.select();
+      el.setSelectionRange(0, 99999);
+      try {
+        await navigator.clipboard.writeText(el.value);
+      } catch (e) {
+        document.execCommand('copy');
+      }
+
+      const textoOriginal = btn.textContent;
+      btn.disabled = true;
+
+      try {
+        const resJson = await registrarCorreoExcelSilencioso();
+        btn.textContent = resJson && resJson.correlativo
+          ? `¡Copiado y guardado (#${resJson.correlativo})!`
+          : '¡Copiado y guardado!';
+      } catch (e) {
+        btn.textContent = '¡Copiado! (Error Excel)';
+        alert('Se copió el cuerpo, pero no se pudo registrar en el Excel. Verifique que diag.py esté ejecutándose.');
+      } finally {
+        setTimeout(() => {
+          btn.textContent = textoOriginal;
+          btn.disabled = false;
+        }, 1800);
+      }
+    }
+
+    async function abrirExcelPlanilla() {
+      const btn = document.getElementById('btnAbrirExcel');
+      const textoOriginal = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Abriendo Excel...';
+
+      try {
+        const resp = await fetch('http://127.0.0.1:5000/api/abrir-excel', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json; charset=UTF-8' }
+        });
+        if (!resp.ok) {
+          throw new Error('No se pudo abrir el archivo Excel.');
+        }
+        btn.textContent = 'Excel abierto';
+      } catch (e) {
+        alert('No se pudo abrir el archivo correos.xlsx. Verifique que diag.py esté ejecutándose.');
+        btn.textContent = textoOriginal;
+      } finally {
+        setTimeout(() => {
+          btn.textContent = textoOriginal;
+          btn.disabled = false;
+        }, 1500);
+      }
+    }
+
+    async function abrirModalCorreo() {
+      if (!diagnosticoActual) return;
+
+      const d = diagnosticoActual;
+      let correoDetectado = typeof d.correo_contacto === 'string' ? d.correo_contacto.trim() : '';
+      let asunto = `Diagnóstico Técnico Ley N° 21.719 (Protección de Datos) - ${d.dominio}`;
+      let cuerpo = '';
+
+      try {
+        const resp = await fetch('http://127.0.0.1:5000/api/correo', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json; charset=UTF-8' },
+          body: JSON.stringify({
+            dominio: d.dominio,
+            resultado: d
+          })
+        });
+        if (resp.ok) {
+          const payload = await resp.json();
+          if (payload.correo) {
+            correoDetectado = typeof payload.correo.correo === 'string' ? payload.correo.correo.trim() : '';
+            asunto = payload.correo.asunto || asunto;
+            cuerpo = payload.correo.cuerpo || '';
+          }
+        }
+      } catch (e) {}
+
+      if (!cuerpo) {
+        const faltas = d.items.filter(i => i.estado === 'FALTA');
+        const mejoras = d.items.filter(i => i.estado === 'MEJORAR');
+        const cumple = d.items.filter(i => i.estado === 'CUMPLE');
+
+        let nivelRiesgo = 'Bajo';
+        if (d.puntaje < 50) nivelRiesgo = 'Alto';
+        else if (d.puntaje < 80) nivelRiesgo = 'Moderado';
+
+        let hallazgosTexto = '';
+        if (faltas.length > 0) {
+          hallazgosTexto += 'Aspectos críticos faltantes (FALTA):\n';
+          faltas.forEach(f => { hallazgosTexto += `- ${f.titulo}: ${f.detalle}\n`; });
+          hallazgosTexto += '\n';
+        }
+        if (mejoras.length > 0) {
+          hallazgosTexto += 'Aspectos por mejorar (MEJORAR):\n';
+          mejoras.forEach(m => { hallazgosTexto += `- ${m.titulo}: ${m.detalle}\n`; });
+          hallazgosTexto += '\n';
+        }
+        if (faltas.length === 0 && mejoras.length === 0) {
+          hallazgosTexto += `- El sitio cumple con los ${cumple.length} puntos verificados.\n\n`;
+        }
+
+        cuerpo = `Hola, espero que estén muy bien.
+
+Les comparto una revisión de seguridad digital y cumplimiento normativo realizada sobre el sitio web institucional de ${d.dominio} y su correo corporativo, en el marco de las exigencias de la Ley N° 21.719 sobre Protección de Datos Personales en Chile.
+
+Resumen de la evaluación:
+- Dominio analizado: ${d.dominio}
+- Nivel de riesgo: ${nivelRiesgo}
+- Puntaje de preparación: ${d.puntaje}% (${cumple.length} señales en orden, ${mejoras.length} parciales y ${faltas.length} brechas)
+
+${hallazgosTexto}Marco sancionatorio (Ley N° 21.719):
+Mantener brechas normativas o técnicas expone a la institución a sanciones administrativas contempladas en la Ley N° 21.719, que alcanzan hasta 5.000 UTM en infracciones leves y hasta 10.000 UTM en infracciones graves, además de sanciones accesorias por reincidencia.
+
+Quedo a su entera disposición para coordinar una breve reunión —presencial en Olmué o por videollamada— donde podamos revisar estos puntos en detalle y mostrarles cómo resolver cada brecha de forma rápida y sencilla.
+
+Un saludo,`;
+      }
+
+      document.getElementById('emailDestino').value = correoDetectado;
+      document.getElementById('emailAsunto').value = asunto;
+      document.getElementById('emailCuerpo').value = cuerpo;
+
+      document.getElementById('modalCorreo').style.display = 'flex';
+    }
+
+    function cerrarModalCorreo() {
+      document.getElementById('modalCorreo').style.display = 'none';
+    }
+
+    function copiarTexto(elementId, btn) {
+      const el = document.getElementById(elementId);
+      el.select();
+      el.setSelectionRange(0, 99999);
+      navigator.clipboard.writeText(el.value);
+      const textoOriginal = btn.textContent;
+      btn.textContent = '¡Copiado!';
+      setTimeout(() => { btn.textContent = textoOriginal; }, 1500);
+    }
+  </script>
+</body>
+</html>
